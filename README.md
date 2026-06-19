@@ -9,7 +9,7 @@ By the end of this exercise, I can explain basic Java concepts including classes
 
 The `Course.java` class represents a course entity in an educational system. It models the concept of a course with properties like course ID, title, duration, and level. It also maintains a relationship with an `Instructor` object, allowing a course to be assigned to an instructor.
 
-**Key Responsibility**: Store course information and manage the assignment of instructors to courses.
+Key Responsibility: Store course information and manage the assignment of instructors to courses.
 
 ---
 
@@ -17,38 +17,24 @@ The `Course.java` class represents a course entity in an educational system. It 
 
 The `Instructor.java` class represents an instructor in the system. It stores information about an instructor including their ID, name, and area of expertise. This class can be used independently to manage instructor data.
 
-**Key Responsibility**: Store instructor information and provide methods to retrieve and display instructor details.
+Key Responsibility: Store instructor information and provide methods to retrieve and display instructor details.
 
 ---
 
 ### 3. What is the purpose of `Student.java`?
 
-*Note: Student.java was not visible in the current project structure. Based on the pattern of Course.java and Instructor.java, it would likely:*
-
-- Store student information (studentId, name, email, enrollmentDate, etc.)
-- Provide getter methods to access student details
-- Potentially maintain relationships with courses they're enrolled in
-- Have a method to display student profile information
+The `Student.java` class represents a student entity in the educational system. It stores information about a student including their ID, name, and email address. Like the Instructor class, it manages student data independently.
+The Student class follows the same pattern as the Instructor class: it encapsulates data with private fields, provides public getters to access the data, and includes a `printProfile()` method to display student information in a formatted manner.
 
 ---
 
 ### 4. What does the constructor do?
 
-The constructor initializes an object with initial values. For example:
-
-**In `Course.java`:**
-```java
-public Course(String courseId, String title, int durationHours, String level) {
-    this.courseId = courseId;
-    this.title = title;
-    this.durationHours = durationHours;
-    this.level = level;
-}
-```
+The constructor initializes an object with initial values.
 
 When you create a new Course object, the constructor sets the four core properties (courseId, title, durationHours, level). Note that the `instructor` field is NOT initialized in the constructor—it starts as `null` and is assigned later.
 
-**Purpose**: Constructors set up initial state when an object is created, ensuring all required data is present from the start.
+Purpose: Constructors set up initial state when an object is created, ensuring all required data is present from the start.
 
 ---
 
@@ -90,16 +76,7 @@ So the correct syntax would be: `course1.setInstructor(instructor1);`
 
 The `printProfile()` method (shown in `Instructor.java`) outputs the object's information to the console.
 
-**In Instructor.java:**
-```java
-public void printProfile() {
-    System.out.println("Instructor ID: " + instructorId);
-    System.out.println("Name: " + instructorName);
-    System.out.println("Expertise: " + expertise);
-}
-```
-
-**What it means**: When you call `student1.printProfile();`, it would print out the student's information in a formatted way to the console/output. This is a convenient display method instead of having to manually access and print each field separately.
+What it means: When you call `student1.printProfile();`, it would print out the student's information in a formatted way to the console/output. This is a convenient display method instead of having to manually access and print each field separately.
 
 ---
 
